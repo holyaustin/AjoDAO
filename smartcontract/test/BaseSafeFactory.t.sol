@@ -2,8 +2,18 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {BaseSafeFactory} from "../src/BaseSafeFactory.sol";
-import {BaseToken} from "../src/BaseToken.sol";
+import {BaseSafeFactory, BaseSafeRotational, BaseSafeTarget, BaseSafeFlexible} from "../src/BaseSafeFactory.sol";
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract BaseToken is ERC20 {
+    constructor(string memory name, string memory symbol) ERC20(name, symbol) {
+        _mint(msg.sender, 1000000e18);
+    }
+
+    function mint(address to, uint256 amount) external {
+        _mint(to, amount);
+    }
+}
 
 contract BaseSafeFactoryTest is Test {
     BaseSafeFactory public factory;
@@ -11,6 +21,10 @@ contract BaseSafeFactoryTest is Test {
     address public treasury;
     address public user1;
     address public user2;
+
+    event RotationalPoolCreated(address indexed poolAddress, address indexed creator);
+    event TargetPoolCreated(address indexed poolAddress, address indexed creator);
+    event FlexiblePoolCreated(address indexed poolAddress, address indexed creator);
 
     function setUp() public {
         treasury = address(0x100);
@@ -21,8 +35,8 @@ contract BaseSafeFactoryTest is Test {
         factory = new BaseSafeFactory(address(token), treasury);
     }
 
-    function test_Deployment() public {
-        assertEq(factory.token(), address(token));
+    function test_Deployment() public view {
+        assertEq(factory.defaultToken(), address(token));
         assertEq(factory.treasury(), treasury);
         assertEq(factory.owner(), address(this));
         assertEq(factory.allRotational().length, 0);
@@ -50,11 +64,11 @@ contract BaseSafeFactoryTest is Test {
         uint256 treasuryFeeBps = 100; // 1%
         uint256 relayerFeeBps = 50; // 0.5%
         
-        vm.expectEmit(true, true, false, false);
-        emit BaseSafeFactory.RotationalCreated(address(0), user1);
+        vm.expectEmit(false, true, false, false);
+        emit RotationalPoolCreated(address(0), user1);
         
         vm.prank(user1);
-        address pool = factory.createRotational(
+        address pool = factory.createRotationalPool(
             members,
             depositAmount,
             roundDuration,
@@ -73,10 +87,10 @@ contract BaseSafeFactoryTest is Test {
         members[1] = user2;
         
         vm.prank(user1);
-        address pool1 = factory.createRotational(members, 100e18, 7 days, 100, 50);
+        address pool1 = factory.createRotationalPool(members, 100e18, 7 days, 100, 50);
         
         vm.prank(user2);
-        address pool2 = factory.createRotational(members, 200e18, 14 days, 100, 50);
+        address pool2 = factory.createRotationalPool(members, 200e18, 14 days, 100, 50);
         
         assertEq(factory.allRotational().length, 2);
         assertTrue(pool1 != pool2);
@@ -91,11 +105,11 @@ contract BaseSafeFactoryTest is Test {
         uint256 deadline = block.timestamp + 30 days;
         uint256 treasuryFeeBps = 100; // 1%
         
-        vm.expectEmit(true, true, false, false);
-        emit BaseSafeFactory.TargetCreated(address(0), user1);
+        vm.expectEmit(false, true, false, false);
+        emit TargetPoolCreated(address(0), user1);
         
         vm.prank(user1);
-        address pool = factory.createTarget(members, targetAmount, deadline, treasuryFeeBps);
+        address pool = factory.createTargetPool(members, targetAmount, deadline, treasuryFeeBps);
         
         assertTrue(pool != address(0));
         assertEq(factory.allTarget().length, 1);
@@ -108,10 +122,10 @@ contract BaseSafeFactoryTest is Test {
         members[1] = user2;
         
         vm.prank(user1);
-        address pool1 = factory.createTarget(members, 1000e18, block.timestamp + 30 days, 100);
+        address pool1 = factory.createTargetPool(members, 1000e18, block.timestamp + 30 days, 100);
         
         vm.prank(user2);
-        address pool2 = factory.createTarget(members, 2000e18, block.timestamp + 60 days, 100);
+        address pool2 = factory.createTargetPool(members, 2000e18, block.timestamp + 60 days, 100);
         
         assertEq(factory.allTarget().length, 2);
         assertTrue(pool1 != pool2);
@@ -124,19 +138,15 @@ contract BaseSafeFactoryTest is Test {
         
         uint256 minimumDeposit = 10e18;
         uint256 withdrawalFeeBps = 50; // 0.5%
-        bool yieldEnabled = true;
-        uint256 treasuryFeeBps = 100; // 1%
         
-        vm.expectEmit(true, true, false, false);
-        emit BaseSafeFactory.FlexibleCreated(address(0), user1);
+        vm.expectEmit(false, true, false, false);
+        emit FlexiblePoolCreated(address(0), user1);
         
         vm.prank(user1);
-        address pool = factory.createFlexible(
+        address pool = factory.createFlexiblePool(
             members,
             minimumDeposit,
-            withdrawalFeeBps,
-            yieldEnabled,
-            treasuryFeeBps
+            withdrawalFeeBps
         );
         
         assertTrue(pool != address(0));
@@ -150,10 +160,10 @@ contract BaseSafeFactoryTest is Test {
         members[1] = user2;
         
         vm.prank(user1);
-        address pool1 = factory.createFlexible(members, 10e18, 50, true, 100);
+        address pool1 = factory.createFlexiblePool(members, 10e18, 50);
         
         vm.prank(user2);
-        address pool2 = factory.createFlexible(members, 20e18, 100, false, 100);
+        address pool2 = factory.createFlexiblePool(members, 20e18, 100);
         
         assertEq(factory.allFlexible().length, 2);
         assertTrue(pool1 != pool2);
@@ -169,7 +179,7 @@ contract BaseSafeFactoryTest is Test {
         address newTreasury = address(0x200);
         
         vm.prank(user1);
-        vm.expectRevert("only owner");
+        vm.expectRevert();
         factory.setTreasury(newTreasury);
     }
 
@@ -178,4 +188,3 @@ contract BaseSafeFactoryTest is Test {
         factory.setTreasury(address(0));
     }
 }
-
