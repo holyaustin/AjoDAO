@@ -7,7 +7,7 @@ By moving these community savings circles on-chain, AjoDAO eliminates the need f
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.30-blue)](https://soliditylang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.2-black)](https://nextjs.org/)
-[![Deployed on Celo & Base](https://img.shields.io/badge/Deployed-Celo%20%7C%20Base-green)](https://AjoDAO.app)
+[![Deployed on Scroll& Scroll](https://img.shields.io/badge/Deployed-Scroll%20%7C%20Base-green)](https://AjoDAO.app)
 
 ## 📖 Overview
 
@@ -80,7 +80,7 @@ ajo/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd ajo/frontend
+   cd ajodao/frontend
    ```
 
 2. **Install dependencies**
@@ -101,7 +101,7 @@ ajo/
    
    Update `.env.local` with your credentials:
    ```env
-   # Contract addresses (already configured for Celo Sepolia)
+   # Contract addresses (already configured for ScrollSepolia)
    NEXT_PUBLIC_FACTORY_ADDRESS=0xa71C861930C0973AE57c577aC19EB7f11e7d74a6
    NEXT_PUBLIC_TOKEN_ADDRESS=0x24642ffABF43D4bd33e1E883A23E10DdFde186c6
    
@@ -158,14 +158,14 @@ For deployment instructions, see [`smartcontract/DEPLOY.md`](./smartcontract/DEP
 
 ## 📋 Deployed Contracts
 
-### Celo Sepolia Testnet (Chain ID: 11142220)
+### ScrollSepolia Testnet (Chain ID: 11142220)
 
 | Contract | Address | Explorer |
 |----------|---------|----------|
 | **BaseToken (BST)** | `0x24642ffABF43D4bd33e1E883A23E10DdFde186c6` | [View on CeloScan](https://sepolia.celoscan.io/address/0x24642ffABF43D4bd33e1E883A23E10DdFde186c6) |
 | **BaseSafeFactory** | `0xa71C861930C0973AE57c577aC19EB7f11e7d74a6` | [View on CeloScan](https://sepolia.celoscan.io/address/0xa71C861930C0973AE57c577aC19EB7f11e7d74a6) |
 
-### Base Sepolia Testnet (Chain ID: 84532)
+### Scroll Sepolia Testnet (Chain ID: 84532)
 
 | Contract | Address | Explorer |
 |----------|---------|----------|
@@ -191,7 +191,7 @@ All contracts are verified on Sourcify and block explorers.
 - **Language**: Solidity 0.8.30
 - **Framework**: Foundry (Forge)
 - **Libraries**: OpenZeppelin Contracts
-- **Networks**: Celo, Base
+- **Networks**: Scroll, Scroll
 - **EVM**: Prague
 
 ## 📚 Documentation
@@ -250,8 +250,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - OpenZeppelin for secure contract libraries
-- Celo Foundation for blockchain infrastructure
-- Base Network for L2 scaling solution
+- ScrollFoundation for blockchain infrastructure
+- Scroll Network for L2 scaling solution
 - The African communities who inspired this project
 
 ## 📞 Support & Contact
