@@ -1,15 +1,17 @@
-# Ajosave 🏦
+# AjoDAO 🏦
 
-> **Decentralized Community Savings Platform** - Bringing traditional Ajo/Esusu savings circles on-chain with blockchain transparency and automation.
+> **Decentralized Community Savings Platform** - AjoDAO is a Web3-native implementation of traditional Rotational Savings and Credit Associations (ROSCAs)—known globally as Ajo, Esusu, Tanda, or Chit Funds.
+
+By moving these community savings circles on-chain, AjoDAO eliminates the need for manual record-keeping, reduces trust requirements, and enforces transparency through automated smart contract execution.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.30-blue)](https://soliditylang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.2-black)](https://nextjs.org/)
-[![Deployed on Celo & Base](https://img.shields.io/badge/Deployed-Celo%20%7C%20Base-green)](https://ajosave.app)
+[![Deployed on Celo & Base](https://img.shields.io/badge/Deployed-Celo%20%7C%20Base-green)](https://AjoDAO.app)
 
 ## 📖 Overview
 
-Ajosave is a decentralized finance (DeFi) platform that digitizes traditional community savings practices (known as Ajo, Esusu, Tontine, or Rotating Savings and Credit Associations - ROSCAs) using blockchain technology. Built for African communities and accessible globally, Ajosave enables trustless, transparent, and automated savings group management.
+AjoDAO is a decentralized finance (DeFi) platform that digitizes traditional community savings practices (known as Ajo, Esusu, Tontine, or Rotating Savings and Credit Associations - ROSCAs) using blockchain technology. Built for African communities and accessible globally, AjoDAO enables trustless, transparent, and automated savings group management.
 
 ### Key Features
 
@@ -25,7 +27,7 @@ Ajosave is a decentralized finance (DeFi) platform that digitizes traditional co
 - Non-custodial architecture—no treasurers or middlemen
 
 🌐 **Multi-Chain Support:**
-- Deploy to **Celo** (mobile-first, low-fee) or **Base** (Ethereum L2) with a single codebase
+- Deploy to *Scroll* (mobile-first, low-fee) 
 - WalletConnect / MetaMask integration with one-click network switching
 - Treasury address shared across chains for unified accounting
 
@@ -34,6 +36,19 @@ Ajosave is a decentralized finance (DeFi) platform that digitizes traditional co
 - Dashboard tabs for groups, transactions, and profile management
 - Real-time activity feed powered by Supabase
 - shadcn/ui component system for cohesive theming
+
+🔄 How it Works
+- Pool Creation: A creator initializes a RotationalPool with specific parameters (e.g., 100 USDC per week for 10 weeks).
+
+- Joining: Members join the pool until the maxMemb-ers limit is reached.
+
+- The Cycle: * Contribution: Members deposit the fixed amount during the round.
+
+- Selection: The contract identifies the next beneficiary in the rotation.
+
+- Distribution: Once the round is complete, the total pot is sent to the beneficiary.
+
+- Completion: The cycle repeats until every member has received the pot exactly once.
 
 ## 🏗️ Architecture
 
@@ -241,7 +256,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support & Contact
 
-- **Website**: [ajosave.app](https://ajosave.app)
+- **Website**: [AjoDAO.app](https://AjoDAO.app)
 - **Issues**: [GitHub Issues](https://github.com/your-repo/issues)
 - **Documentation**: See docs in respective directories
 
