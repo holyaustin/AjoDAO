@@ -7,7 +7,7 @@ import {BaseSafeFactory} from "../src/BaseSafeFactory.sol";
 
 contract DeployAll is Script {
     // Treasury address provided by user (checksummed)
-    address constant TREASURY = 0xa91D5A0a64ED5eeF11c4359C4631279695A338ef;
+    address constant TREASURY = 0x2c3b2B2325610a6814f2f822D0bF4DAB8CF16e16;
     
     // Token configuration - can be changed via environment variables
     string constant TOKEN_NAME = "Base Safe Token";

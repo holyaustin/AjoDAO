@@ -52,7 +52,7 @@ contract BaseSafeRotationalTest is Test {
         );
     }
 
-    function test_Deployment() public {
+    function test_Deployment() public view {
         assertEq(address(pool.token()), address(token));
         assertEq(pool.treasury(), treasury);
         assertEq(pool.totalMembers(), 3);
@@ -259,6 +259,9 @@ contract BaseSafeRotationalTest is Test {
     }
 
     function test_TriggerPayoutMultipleRounds() public {
+        // Store initial timestamp
+        uint256 startTime = block.timestamp;
+        
         // Round 1: user1 is beneficiary
         token.mint(user1, 1000e18);
         token.mint(user2, 1000e18);
@@ -279,7 +282,7 @@ contract BaseSafeRotationalTest is Test {
         pool.deposit();
         vm.stopPrank();
         
-        vm.warp(block.timestamp + 7 days);
+        vm.warp(startTime + 7 days);
         
         uint256 user1BalanceBefore = token.balanceOf(user1);
         pool.triggerPayout();
@@ -288,6 +291,7 @@ contract BaseSafeRotationalTest is Test {
         assertTrue(pool.active());
         
         // Round 2: user2 is beneficiary
+        uint256 round2StartTime = block.timestamp;
         token.mint(user1, 1000e18);
         token.mint(user2, 1000e18);
         token.mint(user3, 1000e18);
@@ -307,7 +311,7 @@ contract BaseSafeRotationalTest is Test {
         pool.deposit();
         vm.stopPrank();
         
-        vm.warp(block.timestamp + 7 days);
+        vm.warp(round2StartTime + 7 days);
         
         uint256 user2BalanceBefore = token.balanceOf(user2);
         pool.triggerPayout();
@@ -318,6 +322,8 @@ contract BaseSafeRotationalTest is Test {
 
     function test_TriggerPayoutAfterAllRounds() public {
         // Complete all 3 rounds
+        uint256 currentTime = block.timestamp;
+        
         for (uint i = 0; i < 3; i++) {
             token.mint(user1, 1000e18);
             token.mint(user2, 1000e18);
@@ -338,7 +344,8 @@ contract BaseSafeRotationalTest is Test {
             pool.deposit();
             vm.stopPrank();
             
-            vm.warp(block.timestamp + 7 days);
+            currentTime += 7 days;
+            vm.warp(currentTime);
             
             if (i == 2) {
                 // Last round should emit PoolCompleted
@@ -355,6 +362,8 @@ contract BaseSafeRotationalTest is Test {
 
     function test_DepositInactivePool() public {
         // Complete all rounds to deactivate
+        uint256 currentTime = block.timestamp;
+        
         for (uint i = 0; i < 3; i++) {
             token.mint(user1, 1000e18);
             token.mint(user2, 1000e18);
@@ -375,7 +384,8 @@ contract BaseSafeRotationalTest is Test {
             pool.deposit();
             vm.stopPrank();
             
-            vm.warp(block.timestamp + 7 days);
+            currentTime += 7 days;
+            vm.warp(currentTime);
             pool.triggerPayout();
         }
         
@@ -390,6 +400,8 @@ contract BaseSafeRotationalTest is Test {
 
     function test_TriggerPayoutInactivePool() public {
         // Complete all rounds
+        uint256 currentTime = block.timestamp;
+        
         for (uint i = 0; i < 3; i++) {
             token.mint(user1, 1000e18);
             token.mint(user2, 1000e18);
@@ -410,7 +422,8 @@ contract BaseSafeRotationalTest is Test {
             pool.deposit();
             vm.stopPrank();
             
-            vm.warp(block.timestamp + 7 days);
+            currentTime += 7 days;
+            vm.warp(currentTime);
             pool.triggerPayout();
         }
         
@@ -418,14 +431,14 @@ contract BaseSafeRotationalTest is Test {
         pool.triggerPayout();
     }
 
-    function test_IsMember() public {
+    function test_IsMember() public view {
         assertTrue(pool.isMember(user1));
         assertTrue(pool.isMember(user2));
         assertTrue(pool.isMember(user3));
         assertFalse(pool.isMember(address(0x999)));
     }
 
-    function test_MembersArray() public {
+    function test_MembersArray() public view {
         // Access members via public array
         assertEq(pool.members(0), user1);
         assertEq(pool.members(1), user2);
@@ -433,7 +446,8 @@ contract BaseSafeRotationalTest is Test {
     }
 
     function test_NextPayoutTime() public {
-        uint256 expectedTime = block.timestamp + 7 days;
+        uint256 initialTime = block.timestamp;
+        uint256 expectedTime = initialTime + 7 days;
         assertEq(pool.nextPayoutTime(), expectedTime);
         
         // After payout, time should be updated
@@ -456,9 +470,10 @@ contract BaseSafeRotationalTest is Test {
         pool.deposit();
         vm.stopPrank();
         
-        vm.warp(block.timestamp + 7 days);
+        vm.warp(initialTime + 7 days);
         pool.triggerPayout();
         
+        // Next payout time should be current time + 7 days
         expectedTime = block.timestamp + 7 days;
         assertEq(pool.nextPayoutTime(), expectedTime);
     }

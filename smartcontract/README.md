@@ -64,3 +64,25 @@ $ forge --help
 $ anvil --help
 $ cast --help
 ```
+
+forge script script/DeployAll.s.sol:DeployAll \
+    --rpc-url $SCROLL_SEPOLIA_RPC_URL \
+    --broadcast \
+    --verify \
+    --verifier-url https://api-sepolia.scrollscan.com/api \
+    --etherscan-api-key $SCROLLSCAN_API_KEY \
+    -vvvv
+
+    == Logs ==
+  Deploying BaseToken...
+  BaseToken deployed at: 0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+  Deploying BaseSafeFactory...
+  Using Treasury address: 0x2c3b2B2325610a6814f2f822D0bF4DAB8CF16e16
+  BaseSafeFactory deployed at: 0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496
+  
+=== Deployment Summary ===
+  Token Address: 0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+  Factory Address: 0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496
+  Treasury Address: 0x2c3b2B2325610a6814f2f822D0bF4DAB8CF16e16
+  Token Name: Base Safe Token
+  Token Symbol: BST
