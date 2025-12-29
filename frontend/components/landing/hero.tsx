@@ -24,7 +24,7 @@ export function Hero() {
           {/* Top badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1 text-sm font-medium text-primary/90 shadow-sm shadow-primary/10 backdrop-blur animate-in fade-in slide-in-from-top-3 duration-700">
             <Sparkles className="h-4 w-4" />
-            Now live on Celo & Base testnets
+            Now live on Scroll testnet
           </div>
 
           {/* Main heading */}
@@ -35,8 +35,8 @@ export function Hero() {
 
           {/* Subheading */}
           <p className="mt-6 text-lg text-muted-foreground sm:text-xl lg:text-2xl">
-            Ajosave helps communities launch transparent savings groups in minutes.
-            Automate contributions, rotations, and payouts with smart contracts secured on Celo and Base.
+            AjoDAO helps communities launch transparent savings groups in minutes.
+            Automate contributions, rotations, and payouts with smart contracts secured on Scroll Blockchain.
           </p>
 
           {/* Feature chips */}

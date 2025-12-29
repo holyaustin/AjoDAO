@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { Analytics } from "@vercel/analytics/next"
+//import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Web3Provider } from "@/components/web3-provider"
 import { Suspense } from "react"
@@ -47,8 +47,8 @@ if (typeof window !== "undefined") {
 }
 
 export const metadata: Metadata = {
-  title: "AjoSave - Community Savings on Base",
-  description: "Save together, grow together. Decentralized community savings build on Base blockchain.",
+  title: "AjoDAO - Community Savings on Scroll",
+  description: "Save together, grow together. Decentralized community savings built on Scroll blockchain.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
@@ -67,7 +67,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Web3Provider>{children}</Web3Provider>
         </Suspense>
-        <Analytics />
+     { /* <Analytics /> --- IGNORE --- */}
       </body>
     </html>
   )

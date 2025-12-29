@@ -10,7 +10,7 @@ const checklist = [
   "Verified contracts live at 0xa71C…74a6",
   "Supabase dashboards ready to log activity",
   "Templates for rotational, target, and flexible pools",
-  "Celo & Base RPC endpoints pre-configured",
+  "Scroll RPC endpoints pre-configured",
 ]
 
 export function CTA() {
@@ -36,7 +36,7 @@ export function CTA() {
                 Ready to start saving with your community?
               </h2>
               <p className="text-lg text-muted-foreground">
-                Ajosave equips cooperative groups with automated payouts, transparent tracking, and DeFi yields from day one.
+                AjosDAO equips cooperative groups with automated payouts, transparent tracking, and DeFi yields from day one.
               </p>
 
               <ul className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
@@ -75,7 +75,7 @@ export function CTA() {
                   className="h-14 rounded-full border-primary/30 bg-background/80 px-8 text-base backdrop-blur"
                   asChild
                 >
-                  <Link href="https://docs.ajosave.app" target="_blank" rel="noreferrer">
+                  <Link href="https://docs.ajodao.app" target="_blank" rel="noreferrer">
                     View docs
                   </Link>
                 </Button>
@@ -89,11 +89,11 @@ export function CTA() {
                   <p className="font-semibold text-foreground">Celo Sepolia · Nov 6, 2025</p>
                 </div>
                 <div className="rounded-2xl border border-border/60 bg-muted/40 p-4 text-sm font-medium text-muted-foreground">
-                  BaseSafeFactory — <span className="font-semibold text-foreground">0xa71C…74a6</span>
+                  BaseSafeFactory — <span className="font-semibold text-foreground">0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496</span>
                   <br />
-                  BaseToken (BST) — <span className="font-semibold text-foreground">0x2464…186c6</span>
+                  BaseToken (BST) — <span className="font-semibold text-foreground">0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519</span>
                   <br />
-                  Treasury — <span className="font-semibold text-foreground">0xa91D…338ef</span>
+                  Treasury — <span className="font-semibold text-foreground">0x2c3b2B2325610a6814f2f822D0bF4DAB8CF16e16</span>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Verified on Sourcify with exact_match status. Full transaction history and ABI available in the repo’s

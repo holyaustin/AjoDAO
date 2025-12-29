@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation"
 import { useAccount } from "wagmi"
 import { useCreateTarget } from "@/hooks/useBaseSafeContracts"
 
-const TOKEN_ADDRESS = process.env.NEXT_PUBLIC_TOKEN_ADDRESS || "0x24642ffABF43D4bd33e1E883A23E10DdFde186c6"
+const TOKEN_ADDRESS = process.env.NEXT_PUBLIC_TOKEN_ADDRESS || "0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519"
 
 export function TargetForm() {
   const router = useRouter()

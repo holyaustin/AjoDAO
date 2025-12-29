@@ -12,75 +12,23 @@ const projectId = "80ad617c75ff0a3e14ee2636f4bbfe56";
 
 // 2. Create metadata object
 const metadata = {
-  name: "Ajosave",
-  description: "Decentralized Community Savings Platform on Celo & Base",
+  name: "AjoDAO",
+  description: "Decentralized Community Savings Platform on Scroll",
   url:
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://ajosave.app",
+      : "https://ajodao.app",
   icons: [
     typeof window !== "undefined"
       ? `${window.location.origin}/icon.svg`
-      : "https://ajosave.app/icon.svg",
+      : "https://ajodao.app/icon.svg",
   ],
 };
 
-// 3. Define Celo Sepolia Testnet
-const celoSepolia = defineChain({
-  id: 11142220,
-  name: "Celo Sepolia",
-  nativeCurrency: {
-    name: "CELO",
-    symbol: "CELO",
-    decimals: 18,
-  },
-  rpcUrls: {
-    default: {
-      http: ["https://forno.celo-sepolia.celo-testnet.org"],
-    },
-    public: {
-      http: ["https://forno.celo-sepolia.celo-testnet.org"],
-    },
-  },
-  blockExplorers: {
-    default: {
-      name: "CeloScan",
-      url: "https://sepolia.celoscan.io",
-    },
-  },
-  testnet: true,
-});
-
-// 4. Define Celo Mainnet (for future use)
-const celoMainnet = defineChain({
-  id: 42220,
-  name: "Celo",
-  nativeCurrency: {
-    name: "CELO",
-    symbol: "CELO",
-    decimals: 18,
-  },
-  rpcUrls: {
-    default: {
-      http: ["https://forno.celo.org"],
-    },
-    public: {
-      http: ["https://forno.celo.org"],
-    },
-  },
-  blockExplorers: {
-    default: {
-      name: "CeloScan",
-      url: "https://celoscan.io",
-    },
-  },
-  testnet: false,
-});
-
-// 5. Define Base Sepolia Testnet
-const baseSepolia = defineChain({
-  id: 84532,
-  name: "Base Sepolia",
+// 3. Define Scroll Sepolia Testnet
+const scrollSepolia = defineChain({
+  id: 534351,
+  name: "Scroll Sepolia",
   nativeCurrency: {
     name: "ETH",
     symbol: "ETH",
@@ -88,25 +36,25 @@ const baseSepolia = defineChain({
   },
   rpcUrls: {
     default: {
-      http: ["https://sepolia.base.org"],
+      http: ["https://sepolia-rpc.scroll.io"],
     },
     public: {
-      http: ["https://sepolia.base.org"],
+      http: ["https://sepolia-rpc.scroll.io"],
     },
   },
   blockExplorers: {
     default: {
-      name: "BaseScan",
-      url: "https://sepolia.basescan.org",
+      name: "ScrollScan",
+      url: "https://sepolia.scrollscan.com",
     },
   },
   testnet: true,
 });
 
-// 6. Define Base Mainnet (for future use)
-const baseMainnet = defineChain({
-  id: 8453,
-  name: "Base",
+// 4. Define Scroll Mainnet (for future use)
+const scrollMainnet = defineChain({
+  id: 534352,
+  name: "Scroll",
   nativeCurrency: {
     name: "ETH",
     symbol: "ETH",
@@ -114,32 +62,32 @@ const baseMainnet = defineChain({
   },
   rpcUrls: {
     default: {
-      http: ["https://mainnet.base.org"],
+      http: ["https://rpc.scroll.io"],
     },
     public: {
-      http: ["https://mainnet.base.org"],
+      http: ["https://rpc.scroll.io"],
     },
   },
   blockExplorers: {
     default: {
-      name: "BaseScan",
-      url: "https://basescan.org",
+      name: "ScrollScan",
+      url: "https://scrollscan.com",
     },
   },
   testnet: false,
 });
 
-// 7. Set the networks
-const networks = [celoSepolia, celoMainnet, baseSepolia, baseMainnet];
+// 5. Remove Celo and Base networks, add Scroll networks
+const networks = [scrollSepolia, scrollMainnet];
 
-// 8. Create Wagmi Adapter
+// 6. Create Wagmi Adapter
 const wagmiAdapter = new WagmiAdapter({
   networks,
   projectId,
   ssr: true,
 });
 
-// 9. Create modal
+// 7. Create modal
 createAppKit({
   adapters: [wagmiAdapter],
   // @ts-expect-error - Networks are Chain[] from viem, but AppKit expects AppKitNetwork[]. 
@@ -157,7 +105,7 @@ createAppKit({
   },
 });
 
-// 10. Setup queryClient
+// 8. Setup queryClient
 const queryClient = new QueryClient();
 
 export function Web3Provider({ children }: { children: ReactNode }) {
